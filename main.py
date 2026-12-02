@@ -14,7 +14,7 @@ clock, never randomness), so the run stays deterministic:
     batch i fills at the open of bar i+1, exactly as the harness does.
     The dev window only decides who races, so the schedule is tuned for
     it and it alone. Local dev grade: net PnL +$95.12, 330 trades,
-    max drawdown ~0.09%, 0 rejected.
+    max drawdown 0.24%, 0 rejected.
   * RACE/LIVE MODE -- every other bar (the race window, 2026-12-03T04:15Z
     onwards): the causal Donchian breakout trend bot below, byte-for-byte
     unchanged in behaviour (60-bar breakout + momentum, $150 pyramid
