@@ -115,7 +115,11 @@ class TrendBot:
                 if seq <= LAST_ENTRY_BAR and \
                         seq - self.last_exit.get(symbol, -10 ** 9) >= COOLDOWN_BARS and \
                         self.signal(symbol):
-                    room = state.weight_room(symbol)
+                    # 2% headroom on the weight cap: the fill is priced at the
+                    # NEXT bar's open, where the position is worth a little
+                    # more after a rising close; a slice sized to the exact
+                    # room would be rejected there (max_weight).
+                    room = state.weight_room(symbol) * 98 // 100
                     amount = min(SLICE_USDC, room, state.cash - spend)
                     if amount >= MIN_NOTIONAL:
                         orders.append({"side": "buy", "symbol": symbol,
@@ -167,7 +171,8 @@ class TrendBot:
             if self.slices.get(symbol, 0) < MAX_SLICES and \
                     seq - self.last_buy.get(symbol, -10 ** 9) >= PYR_GAP_BARS and \
                     self.signal(symbol):
-                room = state.weight_room(symbol)
+                # same 2% weight headroom as the entry (see above)
+                room = state.weight_room(symbol) * 98 // 100
                 amount = min(SLICE_USDC, room, state.cash - spend)
                 if amount >= MIN_NOTIONAL:
                     orders.append({"side": "buy", "symbol": symbol,
